@@ -1,0 +1,11 @@
+.env
+.venv/
+output/
+logs/
+client_secret.json
+token.json
+__pycache__/
+*.pyc
+music/*.mp3
+music/*.wav
+music/history.json

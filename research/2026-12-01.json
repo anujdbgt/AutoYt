@@ -1,0 +1,74 @@
+{
+  "festivals": [
+    {
+      "name": "Saphala Ekadashi",
+      "date": "2027-01-03",
+      "stories": [
+        "Lumpaka, the wayward prince of King Mahishmata, who kept the fast by accident and won back his kingdom (Bhavishyottara Purana; some sites cite the Padma Purana, which only one of them does)",
+        "Ambarisha and Durvasa (Bhagavata Purana, Skandha 9)",
+        "Ajamila and the name Narayana (Bhagavata Purana, Skandha 6)",
+        "Gajendra Moksha (Bhagavata Purana, Skandha 8)",
+        "Jaya and Vijaya cursed by the Sanakas (Bhagavata Purana, Skandha 3)"
+      ]
+    },
+    {
+      "name": "Mokshada / Vaikuntha Ekadashi",
+      "date": "2026-12-20",
+      "stories": [
+        "Vaikuntha gates open; Jaya-Vijaya",
+        "Gita Jayanti is observed on the same day (already planned)"
+      ]
+    },
+    {
+      "name": "Sabarimala Mandala Pooja (season event)",
+      "date": "2026-12-27",
+      "stories": [
+        "Ayyappa found as a baby by the Pandalam king (Bhootanatha Upakhyanam, folk tradition)",
+        "The 18 holy steps (folk tradition)"
+      ]
+    },
+    {
+      "name": "Makaravilakku at Sabarimala / Makar Sankranti",
+      "date": "2027-01-14",
+      "stories": [
+        "Already planned: Makar Sankranti Stories"
+      ]
+    },
+    {
+      "name": "Pausha Putrada Ekadashi",
+      "date": "2027-01-18",
+      "stories": [
+        "Falls after the window ends on 2027-01-15, so it is not planned"
+      ]
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-11-16",
+      "headline": "Sabarimala opens for the Mandala-Makaravilakku season; Mandala Pooja on Dec 27, shrine reopens Dec 30, Makaravilakku on Jan 14",
+      "place_or_deity": "Sabarimala / Ayyappa",
+      "legend": "The baby Manikandan was found on the Pampa river bank and raised by the Pandalam king, who later learned he was Ayyappa.",
+      "url": "https://theprint.in/india/sabarimala-temple-to-open-for-annual-mandala-pilgrimage-season/3099646/"
+    }
+  ],
+  "trends": [
+    "Search results gave no hard trend data, so this is anecdotal.",
+    "Side characters and 'most unfortunate warrior' framings on Mahabharata and Ramayana Shorts draw attention.",
+    "Hanuman, Krishna and Shiva remain the biggest deities by volume.",
+    "This matches the channel's own results: lesser-known characters with a striking detail outperform plain 'why' explainers."
+  ],
+  "visual_insights": [
+    "Tight close-ups of a face or eyes in glowing divine light",
+    "Dramatic skies at dawn or dusk, with silhouettes at large scale",
+    "Warm saffron, gold and deep blue palettes",
+    "One clear focal figure per frame, with no text in the images"
+  ],
+  "sources": [
+    "https://www.drikpanchang.com/festivals/month/festivals-december.html?lang=en&year=2026",
+    "https://hindutone.com/festivals/december-2026-hindu-festivals-dates-rituals-significance/",
+    "https://hindutone.com/festivals/december-2026-vrat-fasting-calendar-ekadashi-pradosh/",
+    "https://theprint.in/india/sabarimala-temple-to-open-for-annual-mandala-pilgrimage-season/3099646/",
+    "https://www.drikpanchang.com/ekadashis/saphala/legends/saphala-ekadashi-vrat-katha.html",
+    "https://www.iskconbangalore.org/blog/?p=5596"
+  ]
+}

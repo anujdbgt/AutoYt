@@ -1,0 +1,95 @@
+{
+  "festivals": [
+    {
+      "name": "Utpanna Ekadashi",
+      "date": "2026-12-04",
+      "stories": [
+        "Goddess Ekadashi born from Vishnu's body to slay the demon Mura (Padma Purana)"
+      ]
+    },
+    {
+      "name": "Datta Jayanti",
+      "date": "2026-12-23",
+      "stories": [
+        "Anasuya turns Brahma, Vishnu and Shiva into infants (Markandeya Purana)",
+        "Dattatreya's 24 gurus (Bhagavata Purana, Skandha 11)",
+        "Prahlada meets the python-like sage (Bhagavata Purana, Skandha 7)",
+        "Kartavirya Arjuna's boon of a thousand arms (Bhagavata Purana, Skandha 9)"
+      ]
+    },
+    {
+      "name": "Makar Sankranti / Makaravilakku",
+      "date": "2027-01-14",
+      "stories": [
+        "Bhishma waits on the bed of arrows for Uttarayana (Mahabharata)",
+        "Kapila and Sagara's 60,000 sons at Gangasagar (Valmiki Ramayana)",
+        "Surya, Sanjna and Chhaya (Vishnu Purana)",
+        "Karna's armour from Surya (Mahabharata)",
+        "Mahishi and Malikappurathamma at Sabarimala (Kerala folk tradition)"
+      ]
+    },
+    {
+      "name": "Gita Jayanti / Mokshada Ekadashi",
+      "date": "2026-12-19",
+      "stories": [
+        "Already planned. Some panchangs list Mokshada or Vaikuntha Ekadashi on 20 Dec."
+      ]
+    },
+    {
+      "name": "Vivah Panchami",
+      "date": "2026-12-14",
+      "stories": [
+        "Already planned"
+      ]
+    },
+    {
+      "name": "Kalabhairava Jayanti",
+      "date": "2026-11-30",
+      "stories": [
+        "Already planned. Some calendars list 1 Dec."
+      ]
+    },
+    {
+      "name": "Saphala Ekadashi",
+      "date": "2027-01-03",
+      "stories": [
+        "Skipped: minor festival, and not enough lead time for a full collection"
+      ]
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-11-16",
+      "headline": "Sabarimala temple opens for the Mandalam-Makaravilakku pilgrim season, with devotees rushing in",
+      "place_or_deity": "Sabarimala / Ayyappa",
+      "legend": "Ayyappa slew the demoness Mahishi, who then became Malikappurathamma, the goddess beside the Sabarimala shrine (Kerala folk tradition).",
+      "url": "https://www.newkerala.com/news/a/devotees-rush-inside-sabarimala-temple-after-it-opens-172.htm"
+    },
+    {
+      "date": "2027-01-14",
+      "headline": "Makaravilakku expected at Sabarimala on Makar Sankranti. The temple reopens on 30 Dec 2026 and closes on 20 Jan 2027. The Travancore Devaswom Board has not confirmed the dates.",
+      "place_or_deity": "Sabarimala / Ayyappa",
+      "legend": "Same Mahishi and Malikappurathamma legend, plus the Sankranti link to Surya's northward turn.",
+      "url": "https://hindutone.com/festivals/makaravilakku-2027-sabarimala-date-significance/"
+    }
+  ],
+  "trends": [
+    "I could not find reliable data on current Shorts or Reels trends. These points are inferred from the channel's own results: lesser-known characters with a striking detail (a curse, a sacrifice, a strange power) outperform plain explainers.",
+    "The search found no clear news item for Nov 2026 beyond the Sabarimala season, so festival topics lead."
+  ],
+  "visual_insights": [
+    "Close-ups of divine faces with glowing halos or backlight.",
+    "Dramatic skies at dusk or dawn: saffron, deep indigo and gold palettes.",
+    "Scale shots: a lone figure against a huge cosmic or battlefield backdrop.",
+    "Reverent, painterly or temple-mural style with no text in the image."
+  ],
+  "sources": [
+    "https://www.drikpanchang.com/festivals/month/festivals-december.html?year=2026",
+    "https://hindutone.com/festivals/december-2026-hindu-festivals-dates-rituals-significance/",
+    "https://hindutone.com/festivals/december-2026-vrat-fasting-calendar-ekadashi-pradosh/",
+    "https://www.drikpanchang.com/ekadashis/utpanna/utpanna-ekadashi-date-time.html?year=2026",
+    "https://hindutone.com/festivals/makaravilakku-2027-sabarimala-date-significance/",
+    "https://hindutone.com/temples/sabarimala-mandalam-makaravilakku-2026-27-season-guide/",
+    "https://www.newkerala.com/news/a/devotees-rush-inside-sabarimala-temple-after-it-opens-172.htm"
+  ]
+}

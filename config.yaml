@@ -1,0 +1,172 @@
+# MythShorts pipeline settings. Edit freely; no code changes needed.
+
+voice:
+  speaker: shubh          # lock this after the Step 3 audition (tools/voice_audition.py)
+  pace: 1.0               # 0.95 - 1.1
+  sample_rate: 48000
+  pause: 0.25             # silence after each scene, seconds
+  end_pause: 1.0          # extra silence after the last scene (room for the source line)
+
+comfyui:
+  url: http://127.0.0.1:8188
+  auto_start: true        # start ComfyUI automatically when the image step needs it
+  dir: C:\ComfyUI         # folder that contains the start script
+  start_script: run_nvidia_gpu.bat
+  workflow: workflows/flux_schnell_api.json
+  # Leave these empty to auto-detect from the workflow (the KSampler and its positive prompt).
+  prompt_node: ""
+  seed_node: ""
+  wait_for_start: 180     # seconds to wait for ComfyUI to come up
+  timeout: 300            # seconds per image
+
+# One style line per series, prepended to every image prompt. "default" is used otherwise.
+styles:
+  default: >-
+    traditional Indian painting style, rich gold and deep blue palette,
+    soft divine light, reverent, detailed, cinematic composition, no text
+  Ankahi Kathayein: >-
+    traditional Indian painting style, rich gold and deep blue palette,
+    soft divine light, reverent, detailed, cinematic composition, no text
+  Kyun?: >-
+    traditional Indian painting style, rich gold and deep blue palette,
+    soft divine light, reverent, detailed, cinematic composition, no text
+
+# Added to the image prompt whenever the name appears in it, so each deity looks the same every time.
+iconography:
+  Shiva: "Shiva with blue skin, matted hair with crescent moon and the Ganga, serpent around his neck, trident and damaru, tiger skin"
+  Ganesha: "Ganesha with elephant head and one broken tusk, four arms, holding modak, red and yellow garments"
+  Vishnu: "Vishnu with blue skin, four arms holding conch, discus, mace and lotus, yellow garments, crown"
+  Krishna: "Krishna with blue skin, peacock feather in his crown, yellow garments, flute"
+  Hanuman: "Hanuman with orange-red skin, mace, strong build, devotional expression"
+  Parvati: "Parvati in a red sari with gold jewellery, gentle serene expression"
+  Lakshmi: "Lakshmi in a red sari seated on a pink lotus, gold coins, four arms"
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  zoom: 0.15              # how far the zoom moves travel
+  encoder: libx264        # or h264_nvenc for the RTX 5070
+  crf: 20
+
+captions:
+  words_per_chunk: 3      # words on screen at once (the spoken one is highlighted)
+  font_size: 150          # was 84; big captions keep sound-off viewers watching
+  hook_font_size: 124     # the hook is a big title in the upper third while it is spoken
+  highlight: "#FFD700"    # colour of the word being spoken
+  margin_bottom: 600      # px from the bottom, clear of YouTube's title and buttons
+  hook_margin_top: 200     # px from the top; scene 1 images keep this area clear
+  hook_seconds: 2.5       # the hook title stays at least this long
+  source_seconds: 3.0
+  font: Noto Sans Devanagari
+
+music:
+  volume: 0.12
+  fade_out: 2.0
+  avoid_last: 5
+
+youtube:
+  category_id: "27"       # Education
+  privacy: private
+  # Description hashtags: the Short's own (story/deity) come first, then these. YouTube shows the first 3
+  # above the title and ignores all hashtags when a video has more than 15, so keep max_hashtags small.
+  hashtags: ["#hindumythology", "#sanatandharma", "#shorts"]
+  max_hashtags: 6
+  tag_chars: 480          # YouTube allows 500 characters for all tags together (a tag with spaces counts +2)
+  # Added to every video after its own tags, if there is room. Hindi, English and Hinglish spellings people search.
+  base_tags: [Hindu mythology, हिंदू पौराणिक कथा, पौराणिक कथा, pauranik katha, Sanatan Dharma, सनातन धर्म,
+              mythology in hindi, hindu dharma, dharmik kahani, Indian mythology]
+
+# Tags and hashtags for each deity or character. A video gets them when the name (or any of its tags)
+# appears in the script's names_used or tags. The deity's key and its first 3 tags are its names (used for
+# matching, so keep them names); the first 4 tags and the first hashtag are used first.
+deity_tags:
+  Shiva:
+    tags: [Shiva, महादेव, Mahadev, शिव, Bholenath, भोलेनाथ, Har Har Mahadev, Mahakal, Shiv katha, Shankar]
+    hashtags: ["#mahadev", "#harharmahadev"]
+  Vishnu:
+    tags: [Vishnu, विष्णु, Narayan, नारायण, Shri Hari, Vishnu avatar, Vishnu Purana]
+    hashtags: ["#vishnu", "#narayan"]
+  Krishna:
+    tags: [Krishna, श्री कृष्ण, Shri Krishna, कृष्ण, Kanha, Radhe Krishna, Krishna leela, Govind]
+    hashtags: ["#krishna", "#radhekrishna"]
+  Rama:
+    tags: [Ram, राम, Shri Ram, श्री राम, Jai Shri Ram, Ramayan, रामायण, Ram katha]
+    hashtags: ["#jaishreeram", "#ramayan"]
+  Hanuman:
+    tags: [Hanuman, हनुमान, Bajrangbali, बजरंगबली, Jai Hanuman, Hanuman ji, Pawanputra]
+    hashtags: ["#hanuman", "#bajrangbali"]
+  Ganesha:
+    tags: [Ganesha, गणेश, Ganpati, गणपति, Ganpati Bappa, Vinayak, Ekdant]
+    hashtags: ["#ganpatibappa", "#ganesha"]
+  Parvati:
+    tags: [Parvati, पार्वती, Mata Parvati, Shiv Parvati, शिव पार्वती, Gauri, Uma]
+    hashtags: ["#shivparvati", "#parvati"]
+  Durga:
+    tags: [Durga, दुर्गा, Maa Durga, Jai Mata Di, Devi, Shakti, Navratri]
+    hashtags: ["#maadurga", "#jaimatadi"]
+  Lakshmi:
+    tags: [Lakshmi, लक्ष्मी, Maa Lakshmi, Mahalakshmi, Lakshmi Narayan]
+    hashtags: ["#maalakshmi", "#lakshmi"]
+  Saraswati:
+    tags: [Saraswati, सरस्वती, Maa Saraswati, Vidya Devi]
+    hashtags: ["#saraswati"]
+  Sita:
+    tags: [Sita, सीता, Mata Sita, Sita Ram, सीता राम, Janaki, Siya Ram]
+    hashtags: ["#siyaram", "#sitaram"]
+  Bhairava:
+    tags: [Kaal Bhairav, काल भैरव, Kalabhairava, Kalbhairav, Bhairav Baba, भैरव, Kashi Kotwal]
+    hashtags: ["#kaalbhairav", "#bhairav"]
+  Kartikeya:
+    tags: [Kartikeya, कार्तिकेय, Murugan, Skanda, Shiv putra]
+    hashtags: ["#kartikeya", "#murugan"]
+  Ayyappa:
+    tags: [Ayyappa, अय्यप्पा, Swami Ayyappa, Sabarimala, Swamiye Saranam Ayyappa]
+    hashtags: ["#ayyappa", "#sabarimala"]
+  Brahma:
+    tags: [Brahma, ब्रह्मा, Brahma ji, Srishti]
+    hashtags: ["#brahma"]
+  Narasimha:
+    tags: [Narasimha, नरसिंह, Narsingh avatar, Prahlad, प्रह्लाद]
+    hashtags: ["#narasimha"]
+  Arjuna:
+    tags: [Arjun, अर्जुन, Partha, Mahabharat, महाभारत, Krishna Arjun]
+    hashtags: ["#mahabharat", "#arjun"]
+  Karna:
+    tags: [Karna, कर्ण, Daanveer Karna, Mahabharat, महाभारत]
+    hashtags: ["#karna", "#mahabharat"]
+
+daily:
+  count: 2                # Shorts made per run of run.py / daily.bat (2 for the Nov-Dec 2026 festival rush)
+
+topics:
+  auto_refill: true       # ask Claude for new topics when the queue runs low
+  min_todo: 5             # refill when fewer than this many 'todo' topics are left (lead time for festivals)
+  batch: 10               # how many to add each time
+  research: true          # research upcoming festivals, trending stories and visuals before suggesting
+  horizon_days: 45        # how far ahead to look for festivals
+  lead_days: 14           # a festival topic jumps the queue this many days before its publish_by date
+  series: ["Ankahi Kathayein", "Kyun?"]
+  guidance: >-
+    Mix well-known deities with lesser-known characters. Cover Puranas, Ramayana and Mahabharata.
+
+festivals:
+  shorts_per_festival: 5  # 4 build-up Shorts + 1 festival-day Short
+  shorts_from_days_before: 21   # build-up Shorts go public between 21 ...
+  shorts_until_days_before: 10  # ... and 10 days before the festival
+  full_plan_min_days: 16  # closer than this: only 1-2 quick Shorts, no long-form
+
+longform:
+  auto: true              # build + upload long-forms automatically at the end of a run
+  min_shorts: 6           # an evergreen collection gets a long-form at this many finished Shorts
+  festival_min_shorts: 3  # a festival collection needs at least this many
+  festival_days_before: 5 # festival long-form should be public this many days before the festival
+  build_days_early: 2     # build it this many days before that, so you have time to review
+  music_volume: 0.08
+  encoder: libx264        # or h264_nvenc
+  crf: 21
+
+script:
+  min_words: 110
+  max_words: 140
+  factcheck_rounds: 3     # the last round only verifies; a 'fix' there sends the topic to needs_review
