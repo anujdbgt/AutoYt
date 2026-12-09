@@ -27,9 +27,11 @@ styles:
   Ankahi Kathayein: >-
     traditional Indian painting style, rich gold and deep blue palette,
     soft divine light, reverent, detailed, cinematic composition, no text
+  # Kyun? looks different from Ankahi Kathayein on purpose (since 2026-12-09). Avoid the words "film" and
+  # "movie" here: they make FLUX add fake watermark letters in a corner.
   Kyun?: >-
-    traditional Indian painting style, rich gold and deep blue palette,
-    soft divine light, reverent, detailed, cinematic composition, no text
+    epic cinematic scene of Indian mythology, photorealistic, dramatic volumetric light and god rays,
+    rich deep colours, atmospheric haze, shallow depth of field, grand scale, reverent, highly detailed
 
 # Added to the image prompt whenever the name appears in it, so each deity looks the same every time.
 iconography:

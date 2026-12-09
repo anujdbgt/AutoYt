@@ -1,0 +1,103 @@
+# "Sach Ya Bhram" (सच या भ्रम): real unexplained experiences from Reddit, retold in Hindi.
+# Run:  python run.py --channel sach_ya_bhram
+#
+# Each top-level section here REPLACES the same section of the main config.yaml.
+# Sections left out (comfyui, video) are shared with the main channel.
+
+type: reddit_stories
+
+# Stories come from you: paste them into channels/sach_ya_bhram/inbox/stories_to_add.txt
+# (the Reddit link, then the text, ===== between stories). See SETUP_SACH_YA_BHRAM.md.
+story:
+  shortlist: 8                 # how many waiting stories Claude compares when picking the next one
+  parts: 4                     # Shorts per story
+  part_words: [120, 160]       # Hindi words per part (about 55-75 seconds)
+  breakdown_words: [110, 160]  # the "सच या भ्रम?" analysis, only in the long video
+
+# The narrator voice is picked per story, matched to the storyteller's gender, never one of the
+# last `avoid_last` voices. Every part and the long video of one story use the same voice.
+# Listen first: python tools\voice_audition.py <story folder> --speakers aditya mani ...
+# Remove any voice you don't like. shubh is left out so this channel sounds different from MythShorts.
+voice:
+  speaker: aditya              # fallback, and for tools that need one voice
+  pace: 1.0
+  sample_rate: 48000
+  pause: 0.3                   # silence after each scene, seconds
+  end_pause: 0.8
+  avoid_last: 2
+  pool:
+    - {speaker: aditya, gender: male}
+    - {speaker: mani, gender: male}
+    - {speaker: rahul, gender: male}
+    - {speaker: varun, gender: male}
+    - {speaker: dev, gender: male}
+    - {speaker: ishita, gender: female}
+    - {speaker: priya, gender: female}
+    - {speaker: kavya, gender: female}
+    - {speaker: neha, gender: female}
+    - {speaker: shreya, gender: female}
+
+# One art style per story, picked by Claude to fit the story, never one of the last `avoid_last`.
+# Each line is put in front of every image prompt of that story. Try them: python tools\style_test.py
+art:
+  avoid_last: 2
+  styles:
+    cinematic: >-
+      moody cinematic film still, realistic, desaturated colours with teal shadows, volumetric fog,
+      dramatic low-key lighting, 35mm film grain, eerie atmosphere, no text
+    graphic_novel: >-
+      dark graphic novel illustration, heavy black ink shadows, muted limited palette, dramatic panels,
+      high contrast, unsettling mood, no text
+    analog_photo: >-
+      grainy 1990s analog photograph, harsh on-camera flash, faded colours, slightly blurred,
+      found-photo feeling, unsettling, no text
+    dark_painting: >-
+      dark oil painting, chiaroscuro, deep shadows, muted earthy palette, visible brush strokes,
+      gothic mood, no text
+    anime_night: >-
+      atmospheric anime illustration, night scene, muted blue and violet palette, soft glow,
+      detailed background, quiet eerie mood, no text
+    misty_watercolour: >-
+      muted watercolour illustration, mist and fog, pale cold palette, soft edges, lonely ghostly mood,
+      no text
+
+captions:
+  words_per_chunk: 3
+  font_size: 140
+  hook_font_size: 120
+  highlight: "#7FE3FF"         # icy blue for the word being spoken
+  margin_bottom: 600
+  hook_margin_top: 260
+  hook_seconds: 2.5
+  source_seconds: 3.0
+  font: Noto Sans Devanagari
+
+music:
+  list: music.csv              # channels/sach_ya_bhram/music.csv; the files go in the shared music\ folder
+  history: music_history.json
+  volume: 0.14
+  fade_out: 2.0
+  avoid_last: 4
+
+youtube:
+  token_file: token.json       # channels/sach_ya_bhram/token.json: this channel's own sign-in
+  category_id: "24"            # Entertainment
+  privacy: private
+  language: hi
+  # When true, the parts are uploaded private with a publish time (one part per day at publish_time),
+  # and YouTube makes each one public on its day. When false, they stay private until you publish them.
+  schedule: false
+  publish_time: "19:00"        # local time, for schedule: true
+  hashtags: ["#sachyabhram", "#bhootkikahani", "#shorts"]
+  max_hashtags: 5
+  tag_chars: 480
+  base_tags: [सच या भ्रम, sach ya bhram, सच्ची घटना, sacchi ghatna, real horror story hindi,
+              भूत की कहानी, bhoot ki kahani, rahasyamay kahani, unexplained experiences,
+              paranormal hindi, glitch in the matrix hindi, reddit stories hindi]
+
+# MythShorts settings that don't apply here.
+iconography: {}
+deity_tags: {}
+
+daily:
+  buffer_days: 3               # make a new story when fewer than this many days of parts are left to post

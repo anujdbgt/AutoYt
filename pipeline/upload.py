@@ -2,13 +2,17 @@
 import os
 import re
 
-from .common import ROOT, cfg, load_json, log, save_json
+from .common import ROOT, cfg, data_path, load_json, log, save_json
 
 # upload: send videos. readonly: see which channel we're signed in to and each video's status.
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
           "https://www.googleapis.com/auth/youtube.readonly"]
-TOKEN = ROOT / "token.json"
-SECRET = ROOT / "client_secret.json"
+SECRET = ROOT / "client_secret.json"  # one Google Cloud app for every channel
+
+
+def token_path():
+    """The saved YouTube sign-in: token.json, or channels/<name>/token.json for a channel."""
+    return data_path("youtube.token_file", "token.json")
 
 
 def yt():
@@ -17,6 +21,7 @@ def yt():
     from google_auth_oauthlib.flow import InstalledAppFlow
     from googleapiclient.discovery import build
 
+    TOKEN = token_path()
     creds = None
     if TOKEN.exists():
         # No scopes argument: use the scopes actually granted in token.json, so the check below is real.
@@ -138,14 +143,17 @@ def set_thumbnail(vid: str, image) -> bool:
         return False
 
 
-def upload(path, s: dict, desc: str | None = None) -> str:
+def upload(path, s: dict, desc: str | None = None, publish_at: str | None = None) -> str:
     from googleapiclient.http import MediaFileUpload
 
     y = cfg()["youtube"]
     body = {"snippet": {"title": s["title"][:100], "description": (desc or description(s))[:4900],
                         "tags": s["tags"] if s.get("final_tags") else video_tags(s), "categoryId": y["category_id"],
-                        "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
+                        "defaultLanguage": y.get("language", "hi"),
+                        "defaultAudioLanguage": y.get("language", "hi")},
             "status": {"privacyStatus": y["privacy"], "selfDeclaredMadeForKids": False}}
+    if publish_at:  # scheduled: stays private until then, then YouTube makes it public
+        body["status"].update(privacyStatus="private", publishAt=publish_at)
     req = yt().videos().insert(part="snippet,status", body=body,
                                media_body=MediaFileUpload(str(path), chunksize=-1, resumable=True))
     resp = None

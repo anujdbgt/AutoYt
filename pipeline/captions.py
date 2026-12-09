@@ -3,9 +3,10 @@
 The hook is a big title in the upper third while it is spoken; after that, big captions of a few words
 sit in the lower middle. In both, the word being spoken is highlighted.
 """
+import os
 import re
 
-from .common import cfg, ffmpeg, log, video_encoder_args
+from .common import ROOT, cfg, ffmpeg, log, video_encoder_args
 from .voice import timings
 
 HEADER = """[Script Info]
@@ -20,6 +21,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Cap,{font},{cap},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,{cap_ol},4,2,70,70,{cap_v},1
 Style: Hook,{font},{hook},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,{hook_ol},5,8,70,70,{hook_v},1
 Style: Src,{font},48,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,0,8,60,60,260,1
+Style: Tag,{font},56,&H0000D7FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,3,10,0,7,60,60,140,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -116,7 +118,10 @@ def build_ass(s: dict, tim: dict) -> str:
         for i in range(0, len(words), n_words):
             group, gt = words[i:i + n_words], times[i:i + n_words]
             out += karaoke(group, gt, "Cap", colour)
-    out += line(max(total - c["source_seconds"], 0), total, clean(s["source_line"]), "Src")
+    if s.get("part_label"):  # e.g. "भाग 2/4", top left for the whole video
+        out += line(0, total, clean(s["part_label"]), "Tag")
+    if s.get("source_line"):
+        out += line(max(total - c["source_seconds"], 0), total, clean(s["source_line"]), "Src")
     return out
 
 
@@ -127,6 +132,7 @@ def make(s: dict, video, out):
     (out / "captions.ass").write_text(build_ass(s, timings(out)), encoding="utf-8-sig")
     log("captions: burning in")
     # Run inside the Short's folder so the filter paths have no drive letter (C:) to escape.
-    ffmpeg(["-i", "video_raw.mp4", "-vf", "ass=captions.ass:fontsdir=../../fonts",
+    fonts = os.path.relpath(ROOT / "fonts", out).replace("\\", "/")  # no drive letter: ../../fonts
+    ffmpeg(["-i", "video_raw.mp4", "-vf", f"ass=captions.ass:fontsdir={fonts}",
             *video_encoder_args(), "-c:a", "copy", "final.mp4"], cwd=out)
     return final

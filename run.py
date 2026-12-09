@@ -13,6 +13,14 @@ To redo a stage, delete its output in the Short's folder and run again.
 
 After the Shorts, each run also builds and uploads any long-form that is due (see longform: in config.yaml).
 
+Other channels live in channels/<name>/config.yaml, e.g. the Reddit-story channel Sach Ya Bhram:
+    python run.py --channel sach_ya_bhram              # a new story when fewer than daily.buffer_days are queued
+    python run.py --channel sach_ya_bhram --count 1    # make one story now, whatever the queue
+    python run.py --channel sach_ya_bhram --no-upload  # build the videos but don't upload
+    python run.py --channel sach_ya_bhram --story ID   # make this story from stories.csv
+Stories come from channels/sach_ya_bhram/inbox/stories_to_add.txt (see SETUP_SACH_YA_BHRAM.md).
+    python run.py --channel sach_ya_bhram --signin     # sign in to this channel's YouTube account, then stop
+
 When fewer than topics.min_todo 'todo' topics are left, Claude adds new ones automatically (config.yaml).
 """
 import argparse
@@ -27,8 +35,8 @@ os.chdir(ROOT)
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-from pipeline import captions, images, longform, music, script, topics, upload, video, voice  # noqa: E402
-from pipeline.common import cfg, log  # noqa: E402
+from pipeline import captions, images, longform, music, script, stories, topics, upload, video, voice  # noqa: E402
+from pipeline.common import cfg, log, set_channel  # noqa: E402
 from pipeline.script import NeedsReview  # noqa: E402
 
 set_status = topics.set_status
@@ -70,7 +78,17 @@ def main() -> int:
     ap.add_argument("--longform", metavar="COLLECTION",
                     help="build (and upload) a long-form video from a collection's finished Shorts, then stop")
     ap.add_argument("--ids", help="with --longform: use these topic ids instead, e.g. 1,2,5")
+    ap.add_argument("--channel", help="run another channel from channels/<name>/ (default: config.yaml)")
+    ap.add_argument("--story", help="with --channel: make this story id from stories.csv")
+    ap.add_argument("--signin", action="store_true", help="with --channel: sign in to YouTube, then stop")
     args = ap.parse_args()
+
+    if args.channel:
+        set_channel(args.channel)
+        if cfg().get("type") == "reddit_stories":
+            return stories.main(args)
+        log(f"Channel type '{cfg().get('type')}' is not supported.")
+        return 1
 
     if args.longform:
         ids = [i.strip() for i in args.ids.split(",")] if args.ids else None

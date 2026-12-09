@@ -1,0 +1,33 @@
+# EXAMPLE ONLY: this file is never read by the pipeline.
+# Paste your real stories, in this same format, into:
+#     channels\sach_ya_bhram\inbox\stories_to_add.txt
+#
+# For each story:
+#   1. the Reddit post's link on its own line (copy it from the browser's address bar)
+#   2. the post's full text below it (select the text on the page, copy, paste)
+#   3. a line of ===== before the next story
+# Lines starting with # are notes for yourself and are ignored.
+# The links and stories below are made up to show the format.
+
+https://www.reddit.com/r/Glitch_in_the_Matrix/comments/abc123/the_road_that_kept_looping/
+Last winter I was driving home from my night shift around 2am, on the same two-lane road I take every
+night. It always takes exactly 14 minutes. I passed the old gas station, then the bridge, then the church
+with the broken sign. Normal.
+
+Five minutes later I passed the old gas station again. Then the bridge. Then the church.
+
+(... the rest of the post, as long as it is ...)
+=====
+https://www.reddit.com/r/Thetruthishere/comments/def456/my_grandmother_called_after_her_funeral/
+# a note for myself: great ending, check that part 2 keeps the phone call
+This happened when I was 16, a week after my grandmother's funeral. Our landline rang at 3:10am, the
+same time she used to call when she couldn't sleep.
+
+(... the rest of the post ...)
+=====
+https://www.reddit.com/r/Paranormal/comments/ghi789/the_extra_room_in_our_apartment/
+We moved into a small apartment in 2019. On the first night my daughter asked who was sleeping in
+"the other room". We only had one bedroom.
+
+(... the rest of the post ...)
+=====

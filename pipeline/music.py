@@ -3,13 +3,11 @@ import csv
 import random
 import shutil
 
-from .common import ROOT, cfg, duration, ffmpeg, load_json, log, save_json
-
-HISTORY = ROOT / "music" / "history.json"
+from .common import ROOT, cfg, data_path, duration, ffmpeg, load_json, log, save_json
 
 
 def tracks() -> list[dict]:
-    p = ROOT / "music.csv"
+    p = data_path("music.list", "music.csv")
     if not p.exists():
         return []
     return [r for r in csv.DictReader(open(p, encoding="utf-8-sig"))
@@ -20,6 +18,7 @@ def pick(mood: str) -> str | None:
     all_t = tracks()
     if not all_t:
         return None
+    HISTORY = data_path("music.history", "music/history.json")
     recent = load_json(HISTORY) if HISTORY.exists() else []
     avoid = set(recent[-cfg()["music"]["avoid_last"]:])
     pool = ([t for t in all_t if t["mood"].strip().lower() == mood and t["file"] not in avoid]

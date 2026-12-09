@@ -9,3 +9,5 @@ __pycache__/
 music/*.mp3
 music/*.wav
 music/history.json
+channels/*/posts/
+channels/*/inbox/
